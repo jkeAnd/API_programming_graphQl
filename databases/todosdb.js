@@ -10,7 +10,8 @@ export const getAllTodos = async () => {
         const rows = await conn.query(
             'SELECT * FROM todoitems',
         )
-        return rows.length > 0 ? rows : null
+        console.log('TODOS:', rows)
+        return rows /*.length > 0 ? rows : null*/
     } catch (error) {
         console.error('Database error:', error)
         throw error
