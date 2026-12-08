@@ -1,18 +1,20 @@
-import { getAllUsers, getUserById, addUser } from './databases/usersdb.js'
+
+import { getAllTodos, getTodoById, addTodo } from './databases/todosdb.js'
+
 import { login } from './services/authServices.js'
 
 export const resolvers = {
     Query: {
-        getAllUsers: (parent, args, context) => {
+        getAllTodos: (parent, args, context) => {
             if(!context.user) {
                 throw new Error('Not authenticated')
             }
-            return getAllUsers()
+            return getAllTodos()
         },
-        getUserById: (_, args) => getUserById(args.id)
+        getTodoById: (_, args) => getTodoById(args.id)
     },
     Mutation: {
         login: (_, { username, password }) => login(username, password),
-        addUser: (_, args) => addUser(args)
+        addTodo: (_, args) => addTodo(args)
     }
 }

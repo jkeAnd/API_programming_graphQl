@@ -10,3 +10,5 @@
 #1st- issues with original code and authorization -> un authorized ( own user not working)
 fix -> use  { username: 'jk', password: 'sala'},
             { username: 'pl', password: 'pass'}
+
+2nd created and modifed todosdb . Database queries return * (all) instead of single values
