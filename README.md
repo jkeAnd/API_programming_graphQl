@@ -1,2 +1,12 @@
 # API_programming_graphQl
 2nd API programming project - Karelia26 - using GraphQl 
+
+07.12.2026 - 
+#-------------
+1st asked AI for notes on graph ql to refresh memorry on core concepts. Re visited code from lectures. 
+2nd created a new repo with former code from lectures. 
+#-------------
+#08.12.2026
+#1st- issues with original code and authorization -> un authorized ( own user not working)
+fix -> use  { username: 'jk', password: 'sala'},
+            { username: 'pl', password: 'pass'}
