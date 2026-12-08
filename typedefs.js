@@ -17,33 +17,43 @@ export const typeDefs = `
     # General comment for coders use hash mark
     #Data type ...
     """
-    Represents a user record in the system  
+    Represents a Todo record in the system  
     """
 
-    type User {
-    "Unique identifier to the user"
+    type Todo {
+    "Unique identifier to the Todo item"
         id: ID!
-        "The user's name"
-        name: String!
+        "Todo item title"
+        title: String!
+        "Description attached to todo object task"
+        description: String!
+        "State of todo task-> default todo"
+        state: String!
+        "Task due date"
+        dueDate: String!
+        "Date and time record was created at"
+        createdAt: String!
+        "Date and time record was modified at"
+        updatedAt: String!
     }
     """
     Root query type defining the available read operations 
     """
     type Query {
         """
-        Retrieve all user records from the database
-        returns a list of users 
+        Retrieve all Todo records from the database
+        
         """
-        getAllUsers: [User!]!
+        getAllTodos: [Todo!]!
         """
-        Retrieve a specific use by ther ID
+        Retrieve a specific Todo item by the ID
 
         Arguments:
             - 'ID': the unique identifier of the user 
 
         """
 
-        getUserById(id : ID!): User!
+        getTodoById(id : ID!): Todo!
     }
 
     """
@@ -64,16 +74,20 @@ export const typeDefs = `
         login(username: String!, password: String!): LoginResponse!
 
         """
-        Add a new user to the database
+        Add a new Todo to the database
 
         arguments: 
-            - name: the name of the person
+            - title: the title of the Todo item task
+            - description
+            - dueDate 
 
-            Returns the newly created User object. 
+            Returns the newly created Todo object. 
 
         """
 
-        addUser(name: String!): User!
+        addTodo(title: String!
+                description: String!
+                dueDate: String!): Todo!
     }
 
 `
