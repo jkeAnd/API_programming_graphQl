@@ -90,6 +90,8 @@ export const updateTodo = async (
                 const updatedRows = await conn.query(
                     'SELECT * FROM todoitems WHERE id = ?', [id]
                 )
+            
+            await conn.commit()
 
             return updatedRows[0]
 
@@ -116,7 +118,7 @@ export const deleteTodo = async (id) => {
         )
         console.log('DELETE RESULT', rows)
         console.log('AFTER', check)
-
+        await conn.commit()
         return rows.affectedRows > 0; // If an item was found and deleted   
     } catch (error) {
         console.error('Database error:', error);
@@ -154,7 +156,7 @@ export const addTodo = async (newTodo) => {
             throw new Error('todo insertion failed')
         }
         
-
+        await conn.commit()
         return newtodoData
     } catch (error) {
         console.log('Database error:', error)
