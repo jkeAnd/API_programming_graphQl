@@ -49,8 +49,13 @@ export const deleteTodo = async (id) => {
         conn = await pool.getConnection()
         
         const rows = await conn.query(
-            'DELETE * FROM todoitems WHERE id = ?', [id]
+            'DELETE FROM todoitems WHERE id = ?', [id]
         )
+        const check = await conn.query(
+            'SELECT * FROM todoitems WHERE id = ?', [id]
+        )
+        console.log('DELETE RESULT', rows)
+        console.log('AFTER', check)
 
         return rows.affectedRows > 0; // If an item was found and deleted   
     } catch (error) {
