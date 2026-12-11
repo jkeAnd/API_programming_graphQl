@@ -41,6 +41,42 @@ export const getTodoById = async (id) => {
         if (conn) conn.release();
     }
 };
+//UPDATE TODO 
+export const updateTodo = async (
+    id, title, description, state, dueDate
+                ) => {
+                let conn
+
+                try {
+                conn = await pool.getConnection()
+
+                await conn.query(
+                    `UPDATE todoitems SET
+                    title = ?,
+                    description = ?,
+                    state = ?,
+                    dueDate = ?,
+                    updatedAT = ?
+                    WHERE id = ?`,
+                    [
+                        title,
+                        description,
+                        state,
+                        dueDate,
+                        new Date(),
+                        id
+                    ])
+
+            return getTodoById(id)
+
+    } catch (error) {
+        console.error('Database error:', error);
+        throw error;
+    } finally {
+        if (conn) conn.release();
+    }
+};
+
 // DELETE BY ID
 export const deleteTodo = async (id) => {
     let conn

@@ -97,6 +97,17 @@ export const typeDefs = `
             - 'ID': the unique identifier of the user 
         """
         deleteTodo(id: ID!): Boolean!
+
+        """
+        Update a specified todo item by the ID.  Returns updated todo item 
+        """
+        updateTodo(
+        id:ID!
+        title: String
+        description: String
+        state: String 
+        dueDate: String 
+         ) Todo 
     }
 
 `
