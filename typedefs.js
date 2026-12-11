@@ -107,7 +107,7 @@ export const typeDefs = `
         description: String
         state: String 
         dueDate: String 
-         ) Todo 
+         ): Todo 
     }
 
 `

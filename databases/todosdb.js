@@ -50,24 +50,48 @@ export const updateTodo = async (
                 try {
                 conn = await pool.getConnection()
 
+                //GET THE EXISTING todo first 
+                const rows = await conn.query(
+                    'SELECT * FROM todoitems WHERE id = ?', [id]
+                )
+
+                //if no matching 
+                if (rows.length === 0) {
+                    return null
+                }
+
+                // use the existing todo to update 
+                const existingTodo = rows[0]
+
+                // USE the existing values if not being provided 
+                const updatedTitle = title ?? existingTodo.title 
+                const updatedDescription = description ?? existingTodo.description
+                const updatedState = state ?? existingTodo.state
+                const updatedDueDate = dueDate ?? existingTodo.dueDate
+                const updatedAt = new Date()
+
                 await conn.query(
                     `UPDATE todoitems SET
                     title = ?,
                     description = ?,
                     state = ?,
                     dueDate = ?,
-                    updatedAT = ?
+                    updatedAt = ?
                     WHERE id = ?`,
                     [
                         title,
                         description,
                         state,
                         dueDate,
-                        new Date(),
+                        updatedAt,
                         id
                     ])
+                // Return updated todo 
+                const updatedRows = await.query(
+                    'SELECT * FROM todoitems WHERE id = ?', [id]
+                )
 
-            return getTodoById(id)
+            return updatedRows[0]
 
     } catch (error) {
         console.error('Database error:', error);
