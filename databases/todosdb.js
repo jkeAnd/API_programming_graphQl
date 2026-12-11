@@ -11,6 +11,7 @@ export const getAllTodos = async () => {
             'SELECT * FROM todoitems',
         )
         console.log('TODOS:', rows)
+        /* The table was empty to begin with*/ 
         return rows /*.length > 0 ? rows : null*/
     } catch (error) {
         console.error('Database error:', error)
@@ -40,6 +41,26 @@ export const getTodoById = async (id) => {
         if (conn) conn.release();
     }
 };
+// DELETE BY ID
+export const deleteTodo = async (id) => {
+    let conn
+
+    try {
+        conn = await pool.getConnection()
+        
+        const rows = await conn.query(
+            'DELETE * FROM todoitems WHERE id = ?', [id]
+        )
+
+        return rows.affectedRows > 0; // If an item was found and deleted   
+    } catch (error) {
+        console.error('Database error:', error);
+        throw error;
+    } finally {
+        if (conn) conn.release();
+    }
+};
+
 
 export const addTodo = async (newTodo) => {
     let conn

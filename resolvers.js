@@ -1,5 +1,5 @@
 
-import { getAllTodos, getTodoById, addTodo } from './databases/todosdb.js'
+import { getAllTodos, getTodoById, addTodo, deleteTodo } from './databases/todosdb.js'
 
 import { login } from './services/authServices.js'
 
@@ -15,6 +15,7 @@ export const resolvers = {
     },
     Mutation: {
         login: (_, { username, password }) => login(username, password),
-        addTodo: (_, args) => addTodo(args)
+        addTodo: (_, args) => addTodo(args),
+        deleteTodo: (_, args) => deleteTodo(args.id)
     }
 }

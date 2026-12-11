@@ -12,3 +12,14 @@ fix -> use  { username: 'jk', password: 'sala'},
             { username: 'pl', password: 'pass'}
 
 2nd created and modifed todosdb . Database queries return * (all) instead of single values
+
+#-------------------------------------------
+11.12.2026
+* implement all functions from former project 
+    getToDoById,
+    deleteToDo,
+    
+    addNewToDo,
+    updateToDo,
+    formatCheck,
+    toCsv

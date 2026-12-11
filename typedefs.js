@@ -88,6 +88,15 @@ export const typeDefs = `
         addTodo(title: String!
                 description: String!
                 dueDate: String!): Todo!
+
+        """
+        
+        Retrieve a specific Todo item by the ID and then deletes the todo returns true if successful false if id not found 
+
+        Arguments:
+            - 'ID': the unique identifier of the user 
+        """
+        deleteTodo(id: ID!): Boolean!
     }
 
 `
