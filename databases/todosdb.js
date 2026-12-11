@@ -79,15 +79,15 @@ export const updateTodo = async (
                     updatedAt = ?
                     WHERE id = ?`,
                     [
-                        title,
-                        description,
-                        state,
-                        dueDate,
+                        updatedTitle,
+                        updatedDescription,
+                        updatedState,
+                        updatedDueDate,
                         updatedAt,
                         id
                     ])
                 // Return updated todo 
-                const updatedRows = await.query(
+                const updatedRows = await conn.query(
                     'SELECT * FROM todoitems WHERE id = ?', [id]
                 )
 
