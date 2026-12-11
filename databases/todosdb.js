@@ -153,7 +153,7 @@ export const addTodo = async (newTodo) => {
         if (result.affectedRows !== 1) {
             throw new Error('todo insertion failed')
         }
-        await conn.commit()
+        
 
         return newtodoData
     } catch (error) {
