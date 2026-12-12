@@ -101,13 +101,19 @@ if (!TEST_USERNAME || !TEST_PASSWORD) {
     )
 
     })
+
+    //--------------------
     //Add new todo 
+    //---------------------
 
     it ('Should create and store a new todo item',
         async () => {
             // send mutation
             const response = await request(API_URL)
             .post('/')
+
+            //USE ACCESS TOKEN in header
+            .set('Authorization', `Bearer ${accessToken}`)
             .send({
 
                 query: `
@@ -155,13 +161,15 @@ if (!TEST_USERNAME || !TEST_PASSWORD) {
         }
     )
     
-    
+    //---------------
     //Get all todos
-
+    //-----------------
     it('SHould return all todo items found', 
         async () => {
             const response = await request(API_URL)
             .post('/')
+            //USE ACCESS TOKEN in header
+            .set('Authorization', `Bearer ${accessToken}`)
             .send({
                 query: `
                 query GetAllTodos {
@@ -192,8 +200,9 @@ if (!TEST_USERNAME || !TEST_PASSWORD) {
     
     
     
-    
+    //---------------------
     //get todo item by id
+    //--------------------
 
 
 
@@ -201,6 +210,8 @@ if (!TEST_USERNAME || !TEST_PASSWORD) {
         async () => {
             const response = await request(API_URL)
             .post('/')
+            //USE ACCESS TOKEN in header
+            .set('Authorization', `Bearer ${accessToken}`)
             .send({ query: `
                 query GetTodoById($id: ID!) {
                 getTodoById(id : $id) {
