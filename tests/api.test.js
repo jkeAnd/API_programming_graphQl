@@ -223,10 +223,21 @@ if (!TEST_USERNAME || !TEST_PASSWORD) {
                 }}
                 `
             ,variables: {
-                id: 'c56d631e-2b0d-418a-a19c-13bf66606511'
+                id: testTodoId
             }})
-            //valid 
+            //valid http status
             assert.equal(response.status, 200)
+
+            //Check graphql for errors
+            assert.equal(response.body.errors, undefined)
+            
+            // Check the todo item to see that id  confirm it is correct item
+            assert.equal(response.body.data.getTodoById.id, testTodoId)
+
+            // Check the todo item to see that title  confirm it is correct item
+            assert.equal(response.body.data.getTodoById.title, 'Automatic Test Todo item')
+
+            //
 
         });
     /*
