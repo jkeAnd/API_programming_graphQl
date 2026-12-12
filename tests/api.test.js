@@ -237,21 +237,89 @@ if (!TEST_USERNAME || !TEST_PASSWORD) {
             // Check the todo item to see that title  confirm it is correct item
             assert.equal(response.body.data.getTodoById.title, 'Automatic Test Todo item')
 
+        })
+
             //
 
-        });
-    /*
-        //Delete todo by id
-    it ('Removes todo item by id- All content relating to the item will be removed ',
+
+
+//------------------------------
+//UPDATE A TODO 
+//------------------------------
+
+    it ('should return an updated todo item for an already existing ID ',
         async () => {
             const response = await request(API_URL)
             .post('/')
+            //USE ACCESS TOKEN in header
+            .set('Authorization', `Bearer ${accessToken}`)
+            .send({ query: `
+                mutation UpdateTodo(
+                    $updateTodoId: ID!,
+                    $updateTodoState: String) {
+                          updateTodo(
+                          id: $updateTodoId,
+                          state: $updateTodoState) {
+                            id
+                            title
+                            state
+                          }
+                        }
+                `
+            ,variables: {
+                updateTodoId: testTodoId,
+                updateTodoState: 'doing'
+            }})
+            //valid http status
+            assert.equal(response.status, 200)
+
+            //Check graphql for errors
+            assert.equal(response.body.errors, undefined)
+            
+            
+            // Check the todo item to see that title  confirm it is correct item
+            assert.equal(response.body.data.updateTodo.state, 'doing')
+
+            // Check the todo item id  did not change 
+            assert.equal(response.body.data.updateTodo.id, testTodoId)
+
+            // Check the todo item to title did not change 
+            assert.equal(response.body.data.updateTodo.title, 'Automatic Test Todo item')
+        })
+
+//------------------------
+//DELETE TESTTODO
+//-------------------------
+        it('Should delete a todo item by id', async () => {
+
+            const response = await request(API_URL)
+            .post('/')
+            .set('Authorization', `Bearer ${accessToken}`)
             .send({query: `
-                query DeleteTodoById($id:ID!){
-                deleteTodoById(id : $id)}
-                `})
-        }
-    )*/
+                mutation DeleteTodo($deleteTodoId: ID!) {
+                          deleteTodo(id: $deleteTodoId)
+                        }
+
+                `, variables: {
+                    deleteTodoId: testTodoId
+                }
+
+            })
+            
+            //valid http status
+            assert.equal(response.status, 200)
+
+            //Check graphql for errors
+            assert.equal(response.body.errors, undefined)
+            
+            
+            // Check the todo item was deleted -> returns true 
+            assert.equal(response.body.data.deleteTodo, true )
+
+        })
+    })
+
+    
     //ENDING here
 
 
@@ -267,4 +335,4 @@ if (!TEST_USERNAME || !TEST_PASSWORD) {
     })
 
 
-})
+
