@@ -33,8 +33,43 @@ describe('GraphQL API', () => {
         if (!ready){
             throw newError('API server did not start')}
     })
+    //API TESTS HERE 
+    //---------------------
+    //get todo item by id
 
-    //it block here
+    it ('should return a todo item for an already existing ID ',
+        async () => {
+            const response = await request(API_URL)
+            .post('/')
+            .send({ query: `
+                query GetTodoById($id: ID!) {
+                getTodoById(id : $id) {
+                id
+                title
+                description
+                state
+                dueDate 
+                }}
+                `
+            ,variables: {
+                id: 'c56d631e-2b0d-418a-a19c-13bf66606511'
+            }})
+            //valid 
+            assert.equal(response.status, 200)
+
+        });
+    //Delete todo by id
+    it ('Removes todo item by id- All content relating to the item will be removed ',
+        async () => {
+            const response = await request(API_URL)
+            .post('/')
+            .send({query: `
+                query DeleteTodoById($id:ID!){
+                deleteTodoById(id : $id)}
+                `})
+        }
+    )
+    //ENDING here
 
 
     after(async () => {
@@ -47,4 +82,6 @@ describe('GraphQL API', () => {
         
 
     })
+
+
 })
