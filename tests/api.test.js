@@ -15,8 +15,21 @@ let serverProcess
 
 let testTodoId
 
+//AUTHENTICATION TOKEN
+let accessToken 
+
+//Test account credentials from variable
+const TEST_USERNAME = "jk"
+const TEST_PASSWORD = "sala"
+
 describe('GraphQL API', () => {
     before(async () => {
+
+//make sure that the test user credentials have been provided
+if (!TEST_USERNAME || !TEST_PASSWORD) {
+    throw new Error('TEST_USERNAME or TEST_PASSWORD missing')
+}
+
         serverProcess = spawn('node', ['./app.js'], {
             stdio: 'inherit'
         })
@@ -41,7 +54,53 @@ describe('GraphQL API', () => {
     //----------------------
     //API TESTS HERE 
     //---------------------
-    
+    //LOGIN AND RECIEVE ACCESS TOKEN
+
+    it ('This should Authenticate user and return access token ', async () => {
+        const response = await request(API_URL)
+        .post('/')
+        .send({
+            query: `
+            mutation Login($username: String!, $password: String!) {
+                login(username: $username, password: $password) {
+                    access_token
+                    expires_in
+                    token_type
+                    username
+                  }
+                }`,
+
+                //THESE ARE THE CREDENTIALS NEEDED FOR TEST ACCOUNT 
+                variables: {
+                    username: TEST_USERNAME,
+                    password: TEST_PASSWORD
+                }
+        })
+    // Check HTTP status
+    assert.equal(response.status, 200)
+
+    // Check GraphQL returned no errors
+    assert.equal(response.body.errors, undefined)
+
+    // Check the correct username was returned
+    assert.equal(
+      response.body.data.login.username,
+      TEST_USERNAME
+    )
+
+    // Save the JWT token for later API tests
+    accessToken = response.body.data.login.access_token
+
+    // Check that the server actually returned a token
+    assert.ok(accessToken)
+
+    // Check that the authentication type is Bearer
+    assert.equal(
+      response.body.data.login.token_type,
+      'Bearer'
+    )
+
+    })
     //Add new todo 
 
     it ('Should create and store a new todo item',
@@ -97,7 +156,39 @@ describe('GraphQL API', () => {
     )
     
     
-    
+    //Get all todos
+
+    it('SHould return all todo items found', 
+        async () => {
+            const response = await request(API_URL)
+            .post('/')
+            .send({
+                query: `
+                query GetAllTodos {
+                    getAllTodos {
+                    createdAt
+                    description
+                    dueDate
+                    id
+                    state
+                    title
+                    updatedAt
+                  }
+                }
+                `
+            })
+
+            //Confirm http response
+            assert.equal(response.status, 200)
+
+            //Check graphql for errors
+            assert.equal(response.body.errors, undefined)
+
+            //check that the newly created todo test item is found
+            const foundTodo = response.body.data.getAllTodos.find( todo => todo.id === testTodoId)
+            assert.ok(foundTodo)
+        }
+    )
     
     
     
