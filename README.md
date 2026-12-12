@@ -25,3 +25,7 @@ fix -> use  { username: 'jk', password: 'sala'},
     toCsv
 
 * Having implemented the deleteTodo there seems to be a possible issue with the database or table as the api call seems to work however items are not deleted from database despite calls saying so .. lots of troubleshooting to fined the issue 
+#-----------------
+
+12.12.2026
+1st- trying to create API tests . Researched and found some material / asked AI for example as 
