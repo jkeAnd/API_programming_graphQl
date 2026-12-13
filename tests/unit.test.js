@@ -205,6 +205,37 @@ describe ('getTodoById', () => {
         const result = await getTodoById('1111')
 
         assert.equal(result, null)
-        
+
+    })
+})
+
+
+//--------------------------------
+//ADD todo
+//--------------------------------
+
+describe ('addTodo', () => {
+    
+    it('this should create and add successfully a new todo item', async () => {
+
+        //simulate insetrting successfully 
+
+        mockRows = { affectedRows: 1}
+
+
+        //add element 
+        const result = await addTodo({
+            title :  'Unit testing addTodo',
+            description: 'This is a unit test to add a fake entry ',
+            updatedAt: '20261312',
+            state: 'doing'
+    })
+        assert.ok(result)
+
+        //check that the correct title was returned 
+        assert.equal(result.title, 'Unit testing addTodo')
+
+        // check that the databsae query was executed correctly 
+        assert.equal(mockConnection.query.mock.callCount(), 1)
     })
 })
