@@ -35,6 +35,16 @@ API test work- some issues were found with server/database commit -> this took a
 13.12.2026
 1st write a small summary of the issues that I struggled with yesterday. 
 2nd UNIT test-> first going through the exampl given in class / looking at examples online. I see that unlike the API test the unit test when implemented correctly would not use actual data from database. Thus I will try to create mock data for the unit test to work on
+3rd 
+I came across many issues with trying to manipulate the mock database for this reason i will return to trying first to understand the logic behind it 
+
+
+MOCK 
+-> replaces maraidb connection with a connection with mockConnection - this in turn uses mockRows as  test database 
+whenever a database query is executed the code thus returns values currently stored in the mock Rows 
+
+It seems that I have been miss understanding how the MOCKROWS can be manipulated. I have instead been treating it like a java script array and thus expecting the behavioure to work in such a manner.
+
 
 
 

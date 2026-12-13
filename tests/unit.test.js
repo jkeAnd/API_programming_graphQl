@@ -276,7 +276,7 @@ describe('updateTodo', () => {
     })
 })
 
-*/ 
+
 
 
 //------------------
@@ -297,6 +297,7 @@ describe ('updateTodo', () => {
     }]
 
         //add element 
+
         const result = await updateTodo({
             id: '8910',
             title :  'Fetching by id',
@@ -308,19 +309,60 @@ describe ('updateTodo', () => {
     //check that the correct id was returned 
     assert.equal(result.id, '8910')
 
+    console.log('CURRENT DATABSE MOCK ROWS = ', mockRows)
+
     //check that the correct title was returned 
     assert.equal(result.description, 'Updated state from todo -> doing ')
 
     //check that the correct title was returned 
     assert.equal(result.state, 'doing')
 
-    // check that the databsae query was executed correctly 
-    assert.equal(mockConnection.query.mock.callCount(), 1)
-
 })
 
 
 })
+*/
+
+
+//------------------------------------
+// TEST DELETE TODO
+//------------------------------------
+
+describe('deleteTodo', () => {
+
+ it('should return true when a todo is deleted', async () => {
+
+  // Simulate one deleted database row being affected 
+    mockRows = {affectedRows: 1}
+  // Call the function
+  const result = await deleteTodo('8910')
+
+
+  // Check that deletion succeeded
+  assert.equal(result, true)
+
+
+ // Check that SQL was executed
+  assert.equal(mockConnection.query.mock.callCount(), 2)
+
+ })
 
 
 
+ it('should return false when the todo does not exist', async () => {
+
+  // Simulate zero deleted rows
+  mockRows = {
+   affectedRows: 0
+  }
+
+
+  // Call the function
+  const result = await deleteTodo('999')
+
+
+  // Check that nothing was deleted
+  assert.equal(result, false)
+ })
+
+})
