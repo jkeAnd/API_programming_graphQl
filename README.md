@@ -29,3 +29,9 @@ fix -> use  { username: 'jk', password: 'sala'},
 
 12.12.2026
 1st- trying to create API tests . Researched and found some material / asked AI for example as 
+
+API test work- some issues were found with server/database commit -> this took a long time to realsie what exactly was causing the server not to respond. The issue was with "await conn.commit()" either being implemented incorrectly or it missing completly from certain methods. This inturn meant that the function calls were executing the queries on the database, but they were not being commited.
+
+13.12.2026
+1st write a small summary of the issues that I struggled with yesterday. 
+2nd UNIT test-> first going through the exampl given in class / looking at examples online. I see that unlike the API test the unit test when implemented correctly would not use actual data from database. Thus I will try to create mock data for the unit test to work on
