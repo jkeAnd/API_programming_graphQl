@@ -242,10 +242,12 @@ describe ('addTodo', () => {
 
 })
 
-
+/*
 //-----------------------------
 //Update todo 
 //----------------------------------
+
+ NOT WORKING CORRECTLY
 
 describe('updateTodo', () => {
     it('should successfully update an existing todo item', async () => {
@@ -255,31 +257,70 @@ describe('updateTodo', () => {
          {
           id: '777',
           title: 'UPDATE by id',
-             description: 'this is fake todoitem for unit testing UPDATING by id',
+            description: 'this is fake todoitem for unit testing UPDATING by id',
              state: 'todo'
          }
         ] 
 
 
-
-        //simulate successfull update 
-        
-        mockRows = {affectedRows: 1}
-
         // function call 
-        const result = await updateTodo('7777', {
-            state: 'doing'
-        })
-
+        const result = await updateTodo((id:'777', state: 'doing'))
         //TESTS 
         assert.ok(result)
 
         //check that the state was updated correctly  
         assert.equal(result.state, 'doing')
 
-        // check that the databsae query was executed correctly 
-        assert.equal(mockConnection.query.mock.callCount(), 1)
 
         
     })
 })
+
+*/ 
+
+
+//------------------
+//UPDATE TODO id  v2
+//-----------------------
+
+describe ('updateTodo', () => {
+    
+    it('updateTodo by id should fetch an existing todo item by id and update it', async () => {
+    //Make sure that the item exists before calling 
+    
+    mockRows = [{
+        id : '8910',
+        title : 'Fetching by id',
+        description: 'this is fake todoitem for unit testing fetching by id',
+        state: 'todo'
+
+    }]
+
+        //add element 
+        const result = await updateTodo({
+            id: '8910',
+            title :  'Fetching by id',
+            description: 'Updated state from todo -> doing ',
+            updatedAt: '20261312',
+            state: 'doing'
+    })
+
+    //check that the correct id was returned 
+    assert.equal(result.id, '8910')
+
+    //check that the correct title was returned 
+    assert.equal(result.description, 'Updated state from todo -> doing ')
+
+    //check that the correct title was returned 
+    assert.equal(result.state, 'doing')
+
+    // check that the databsae query was executed correctly 
+    assert.equal(mockConnection.query.mock.callCount(), 1)
+
+})
+
+
+})
+
+
+
