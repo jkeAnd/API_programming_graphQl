@@ -2,6 +2,13 @@ import {describe, it, mock, beforeEach} from 'node:test'
 import assert from 'node:assert/strict'
 import jwt from 'jsonwebtoken'
 import 'dotenv/config'
+import {  getAllTodos, GetTodoById, addTodo, updateTodo, deleteTodo} from '../databases/todosdb.js'
+import { pool } from '../databases/mariadb.js'
+
+
+//-----------------------------------
+//UNIT TESTS FOR Token verification
+//---------------------------------
 
 
 // first define the mock
