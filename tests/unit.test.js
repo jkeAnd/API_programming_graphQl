@@ -238,4 +238,48 @@ describe ('addTodo', () => {
         // check that the databsae query was executed correctly 
         assert.equal(mockConnection.query.mock.callCount(), 1)
     })
+
+
+})
+
+
+//-----------------------------
+//Update todo 
+//----------------------------------
+
+describe('updateTodo', () => {
+    it('should successfully update an existing todo item', async () => {
+    
+      // Fake database items
+        mockRows = [
+         {
+          id: '777',
+          title: 'UPDATE by id',
+             description: 'this is fake todoitem for unit testing UPDATING by id',
+             state: 'todo'
+         }
+        ] 
+
+
+
+        //simulate successfull update 
+        
+        mockRows = {affectedRows: 1}
+
+        // function call 
+        const result = await updateTodo('7777', {
+            state: 'doing'
+        })
+
+        //TESTS 
+        assert.ok(result)
+
+        //check that the state was updated correctly  
+        assert.equal(result.state, 'doing')
+
+        // check that the databsae query was executed correctly 
+        assert.equal(mockConnection.query.mock.callCount(), 1)
+
+        
+    })
 })
