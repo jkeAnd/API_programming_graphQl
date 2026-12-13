@@ -297,7 +297,7 @@ describe ('updateTodo', () => {
     console.log('CURRENT DATABSE MOCK ROWS = ', mockRows)
 
     //check that the correct description was returned 
-    assert.equal(result.description, '***TEST***')
+    assert.equal(mockRows[0].description, '***TEST***')
 
     //check that the correct title was returned 
    // assert.equal(result.state, 'doing')
