@@ -67,3 +67,40 @@ describe('verifyToken', () => {
     })
     
 })
+
+// ------------------------------
+// UNIT TEST - graphq methods 
+//------------------------------
+
+// first define the mock DATABASE
+let mockRows = []
+
+//A fake connection to the database 
+
+const mockConnection = {
+
+}
+
+
+
+// Replace with fake connection (pool)
+mock.module('../databases/mariadb.js', {
+    exports: {
+       
+        pool: {
+            getConnection: async () => mockConnection
+        }
+    }
+});
+
+//IMPORT NEEDED FUNCTION (AFTER DEFINING THE MOCK ):
+const {  getAllTodos, GetTodoById, addTodo, updateTodo, deleteTodo} = await import ('../databases/todosdb.js');
+
+// before each test 
+beforeEach(() => {
+    //RESET fake database data
+    mockRows = []
+    // RESET previous query calls
+    //RESET previous commit calls
+    //RESET previous release calls 
+});
