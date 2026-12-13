@@ -167,7 +167,9 @@ describe('getAllTodos', () => {
 //GET todo by id 
 //-----------------------
 
-describe ('getTodo by id should fetch an existing todo item by id', async () => {
+describe ('getTodoById', () => {
+    
+    it('getTodo by id should fetch an existing todo item by id', async () => {
     //Make sure that the item exists before calling 
     const fakeTestTodo = {
         id : '8910',
@@ -191,4 +193,7 @@ describe ('getTodo by id should fetch an existing todo item by id', async () => 
     // check that the databsae query was executed correctly 
     assert.equal(mockConnection.query.mock.callCount(), 1)
 
+})
+
+//NO ELEMENT of ID 
 })
