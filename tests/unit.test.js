@@ -257,9 +257,9 @@ describe ('updateTodo', () => {
     mockRows = [{
          id: '8910',
          title: 'TEST Updating todo by id',
-         description: 'this is a fake todoitem for unit testing fetching by id and updating ',
+         description: 'TEST',
          state: 'todo',
-         updatedAt: undefined
+         updatedAt: new Date()
          }]
 
     //first find the correct todo element 
@@ -268,21 +268,21 @@ describe ('updateTodo', () => {
     //add simulation of updated query 
     mockConnection.query.mock.mockImplementationOnce(async () => ({affectedRows: 1}))
     //SIMULATE updating the query
-    mockConnection.query.mock.mockImplementationOnce(async () => [{
+    /*mockConnection.query.mock.mockImplementationOnce(async () => [{
         ...mockRows[0],
-        description: 'Updated state from todo -> doing ',
-        state: 'doing'
+        description: '***TEST***',
+        //state: 'doing'
 
     }])
 
-        //EDIT  
+        //EDIT  */
 
         const result = await updateTodo(
             '8910',
             'TEST Updating todo by id',
-            undefined,
-            'doing',
-            undefined
+            '***TEST***',
+            'todo',
+            '20261212'
             
 
     )
@@ -297,7 +297,7 @@ describe ('updateTodo', () => {
     console.log('CURRENT DATABSE MOCK ROWS = ', mockRows)
 
     //check that the correct description was returned 
-    //assert.equal(result.description, 'Updated state from todo -> doing ')
+    assert.equal(result.description, '***TEST***')
 
     //check that the correct title was returned 
    // assert.equal(result.state, 'doing')
