@@ -2,8 +2,6 @@ import {describe, it, mock, beforeEach} from 'node:test'
 import assert from 'node:assert/strict'
 import jwt from 'jsonwebtoken'
 import 'dotenv/config'
-import {  getAllTodos, GetTodoById, addTodo, updateTodo, deleteTodo} from '../databases/todosdb.js'
-import { pool } from '../databases/mariadb.js'
 
 
 //-----------------------------------
@@ -79,6 +77,15 @@ let mockRows = []
 
 const mockConnection = {
 
+    //Return data found in mock database
+    query: mock.fn(async () => mockRows),
+
+    //FAKE commit so not actualy saving to the real database 
+    commit: mock.fn(async () => {}),
+
+    //FAKE release so that no real connection is released 
+    release: mock.fn()
+
 }
 
 
@@ -94,13 +101,63 @@ mock.module('../databases/mariadb.js', {
 });
 
 //IMPORT NEEDED FUNCTION (AFTER DEFINING THE MOCK ):
-const {  getAllTodos, GetTodoById, addTodo, updateTodo, deleteTodo} = await import ('../databases/todosdb.js');
+const {  getAllTodos, getTodoById, addTodo, updateTodo, deleteTodo} = await import ('../databases/todosdb.js');
 
 // before each test 
 beforeEach(() => {
     //RESET fake database data
     mockRows = []
     // RESET previous query calls
+    mockConnection.query.mock.resetCalls()
     //RESET previous commit calls
+    mockConnection.commit.mock.resetCalls()
     //RESET previous release calls 
+    mockConnection.release.mock.resetCalls()
 });
+
+
+
+//-------------------------------------
+// GET ALL TODOS
+//-------------------------------------
+
+describe('getAllTodos', () => {
+
+ it('should return all todo items', async () => {
+
+  // Fake database items
+  mockRows = [
+   {
+    id: '123',
+    title: 'Study GraphQL',
+    state: 'todo'
+   },
+   {
+    id: '456',
+    title: 'Study unit testing',
+    state: 'doing'
+   }
+  ]
+
+
+  // Call the actual function
+  const result = await getAllTodos()
+
+
+  // Check that two items were returned
+  assert.equal(result.length, 2)
+
+
+  // Check the first item title
+  assert.equal(result[0].title, 'Study GraphQL')
+
+
+  // Check the second item state
+  assert.equal(result[1].state, 'doing')
+
+
+  // Check that the database query was called once
+  assert.equal(mockConnection.query.mock.callCount(), 1)
+
+ })
+})

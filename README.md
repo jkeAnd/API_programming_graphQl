@@ -35,3 +35,15 @@ API test work- some issues were found with server/database commit -> this took a
 13.12.2026
 1st write a small summary of the issues that I struggled with yesterday. 
 2nd UNIT test-> first going through the exampl given in class / looking at examples online. I see that unlike the API test the unit test when implemented correctly would not use actual data from database. Thus I will try to create mock data for the unit test to work on
+
+
+
+TESTS: 
+API TEST:
+
+node --test  tests/api.test.js
+      
+UNIT TEST : 
+node --experimental-test-module-mocks --test tests/unit.test.js
+
+note ("node --test tests/unit.test.js ") -> will not work with mock function 
