@@ -161,3 +161,34 @@ describe('getAllTodos', () => {
 
  })
 })
+
+
+//------------------
+//GET todo by id 
+//-----------------------
+
+describe ('getTodo by id should fetch an existing todo item by id', async () => {
+    //Make sure that the item exists before calling 
+    const fakeTestTodo = {
+        id : '8910',
+        title : 'Fetching by id',
+        description: 'this is fake todoitem for unit testing fetching by id',
+        state: 'todo'
+
+    }
+    //add to test data 
+    mockRows = [fakeTestTodo]
+
+    // call function
+    const result = await getTodoById('8910');
+
+    //check that the correct id was returned 
+    assert.equal(result.id, '8910')
+
+    //check that the correct title was returned 
+    assert.equal(result.title, 'Fetching by id')
+
+    // check that the databsae query was executed correctly 
+    assert.equal(mockConnection.query.mock.callCount(), 1)
+
+})
