@@ -196,4 +196,15 @@ describe ('getTodoById', () => {
 })
 
 //NO ELEMENT of ID 
+    it('getTodo by id for a element that does not exist', async () => {
+        
+        //empty database
+        mockRows = []
+
+        //call function 
+        const result = await getTodoById('1111')
+
+        assert.equal(result, null)
+        
+    })
 })
